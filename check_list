@@ -1,0 +1,100 @@
+
+
+## 1. Admin checks (this week)
+
+The band and the application record are the two items that can still change the outcome, so confirm them in writing first.
+
+- [ ] Confirm which resume version is on file (the peer manager submitted it) and replace it if it is the old one
+- [ ] Confirm the referral counts as your application and is attached to the Singapore requisition
+- [ ] Check name, current band (06) and contact details in the system
+- [ ] Get the offer band (05) in writing from HR or the recruiter
+- [ ] Ask for the interview timeline: screening dates, number of rounds, how long the posting stays open
+- [ ] Tell the dept head and your direct manager the application is live, and confirm both agree to be named as references
+- [ ] Send each referee a half-page brief with 3-4 concrete examples so their accounts match your resume
+- [ ] Ask the recruiter who the Singapore lead is and whether the interviewers include the hiring MD
+- [ ] Keep December delivery steady: pay review and return path both depend on it
+
+## 2. Evidence to build (narrow, working, shown)
+
+One working slice beats several half-built ones. It answers the JD's hardest line, proven production delivery, and gives you something concrete to show.
+
+- [ ] RAG over a few public policy PDFs (chunking, embeddings, simple hybrid search)
+- [ ] One tool exposed through a small MCP server (for example a policy lookup), called by an agent
+- [ ] Golden dataset (20-30 questions) with scored evals: accuracy, faithfulness, regression
+- [ ] Cases that tempt the model to skip or fake a tool call, with assertions on the run log
+- [ ] Registry that fails loudly on unknown tools and validates arguments against a schema
+- [ ] Container (Docker) and CI that runs the evals on every change
+- [ ] Run log with call ID, tool, arguments, output, latency and cost
+- [ ] A one-page cutover note: parallel run against the old spreadsheet, cutover criteria, rollback trigger
+- [ ] Repo with a clear README and commit history under your name
+- [ ] Optional: deploy to a free-tier cloud account to cover the Azure/GCP/AWS line
+
+## 3. Stories to prepare
+
+Write each as problem, what you did, how it was tested and evidenced, outcome. Use numbers where you have them. Say "co-designed" for shared work and "personally developed" only for HMS.
+
+- [ ] **AI project:** skill and agent architecture (natural language layer plus JSON layer), three-tier validation, ground-truth hierarchy. Be clear on what the team decided jointly and that IT built the runtime to your requirements
+- [ ] **HMS tool:** problem, build, testing, how it is versioned and maintained, audit points closed, Traded Risk Design Authority review
+- [ ] **EUC replacement:** a spreadsheet or script you replaced or controlled, and what changed in evidence for audit
+- [ ] **Regulated delivery:** two or three examples of evidencing controls, working under model risk and change governance
+- [ ] **Process owners:** a time you mapped a process with people who owned it and simplified before automating
+- [ ] **Your depth lane:** say early that it is skills and monitoring, with working knowledge of orchestration, MCP and deployment
+- [ ] **Growth toward lead:** one or two examples of mentoring or owning a workstream, without claiming people management you have not done
+
+## 4. Technical topics to rehearse out loud
+
+Can you explain each in about 90 seconds, and answer one follow-up?
+
+- [ ] **Tool calling:** the model emits a structured request (tool name plus arguments); the harness validates it, applies policy, runs a handler and returns the result. The model never executes anything
+- [ ] **What the handler does:** a subprocess for scripts, a direct function call, an API request, or a forward to an MCP server
+- [ ] **Registry:** a table from tool name to handler and schema, built by the harness. Frontmatter names select from it, so unregistered names fail. Know whether your team's runtime enforces or only hides tools
+- [ ] **MCP:** a standard way to expose tools and data to agents; one governed server serves many agents, with central permissions and audit
+- [ ] **Harness vs orchestrator:** a model-driven loop versus a fixed graph; keep control flow, approvals and permissions in deterministic code and use the model inside bounded steps
+- [ ] **Preventing fake or skipped calls:** orchestrator makes critical calls itself; forced tool choice; downstream steps gate on harness-generated run records; figures filled in by code from stored outputs; logs and evals as the detective layer
+- [ ] **Controlling wrong arguments:** schema validation, enums and allow-lists, specific tools with the harness building the command, least privilege, sandbox, human approval
+- [ ] **Evaluation:** golden dataset agreed with the business, structural and semantic assertions, regression after model or prompt changes, drift monitoring
+- [ ] **LLMOps cutover:** parallel run against the old process, cutover criteria, rollback trigger, monitoring of quality, cost and latency
+- [ ] **RAG:** chunking, embeddings, hybrid search, grounding in policy text, how you check faithfulness
+
+## 5. Gap answers
+
+Name each gap plainly, say what you have done, and say how you will close it. Interviewers go straight to follow-ups, so do not bluff. Fill the "My honest status" column before the interview.
+
+| JD requirement | My honest status (fill in) | What to say |
+| --- | --- | --- |
+| LLM apps shipped to production | Design and architecture co-owned; IT built the runtime | "I design and validate the agents; I have not owned production deployment end to end, which is why I want this role. I built a containerised workflow with CI and evals to close it." |
+| Cloud (Azure, GCP, AWS) and APIs | No exposure at all | Name what you have used; otherwise: free-tier deployment of the side project and how you would learn the bank's platform |
+| CI/CD and automated testing | Usage of Docker and Git, knowing Docker network routing and segregations,&#32; Monitoring agent: reading backlog, know arize for capturing agent activities | Show the side project's pipeline and the reviewer-stage workflow you already use |
+| RAG, GraphRAG, hybrid search | Know basis concepts, tried deploy locally at early 2024, ragflow, dify, anything LLM, not exploring much | Describe the side project's retrieval and how you measure faithfulness |
+| MCP | IT deployed MCP, not knowing details | Explain the protocol and why you would use it; say whether you have built a server |
+| SQL | Running self hosted Postgresql, with basic queries, backed by Google search | State your level; refresh joins, window functions and aggregation beforehand |
+| LLMOps (drift, parallel runs, rollback) | Not really with Ops | Walk through a parallel run against an existing EUC process, using your own controls experience |
+
+## 6. Questions to ask them
+
+These tell you whether the team is a standing function or a project, and whether you would be building. Ask them in the framing "I am planning the next three to five years".
+
+- [ ] Is the headcount on permanent run budget or a programme budget, and is the role permanent?
+- [ ] Once a workflow is live, who owns, maintains and supports it?
+- [ ] What does the roadmap look like beyond the first migration wave, and how big is the backlog?
+- [ ] Is the 15-engineer headcount global or for Singapore? Who is the Singapore lead, and is the lead a people manager or a technical lead?
+- [ ] Will sub-lead or workstream-owner roles be created, and how will they be filled?
+- [ ] What is the split between process mapping and building, and who handles deployment and infrastructure?
+- [ ] What is the first production use case and when is it expected to go live?
+- [ ] Does the team build, review or both, and where does review authority sit?
+- [ ] How is the 05 band confirmed in writing, and what is the review point after six to twelve months?
+- [ ] Where did people on comparable teams go next?
+
+## 7. Day-of and after
+
+Open with your distinctive profile: market risk and controls background, plus hands-on agentic workflow design and EUC replacement in a regulated setting.
+
+- [ ] Test the video link, camera and audio; have the JD and resume open
+- [ ] Prepare a 60-second opening: who you are, why controls plus agents, why this role
+- [ ] Rehearse the six likely questions aloud, especially "you have not shipped to production yourself, how do you close that gap?"
+- [ ] Keep two or three questions from section 6 ready and ask them, not only answer
+- [ ] Have the side project and HMS ready to show or describe in detail
+- [ ] Do not claim you built the runtime; say IT built it to your requirements
+- [ ] Send a short thank-you within a day, naming one specific point from the conversation
+- [ ] Note the questions you struggled with and fix them before the next round
+- [ ] At offer stage: confirm band 05 in writing, the lead's identity, a six to twelve month review, and the return path with your current line
